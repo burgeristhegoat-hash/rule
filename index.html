@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'unsafe-inline';style-src 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;connect-src https://gen.pollinations.ai https://enter.pollinations.ai">
+<title>Rulehollow: your rule, their town</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&display=swap">
+<style>
+:root{--ink:#1d2547;--card:#fff;--bg:#dfe7f2;--gold:#ffc53d;--plum:#8b3d88}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 'Bricolage Grotesque',system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:env(safe-area-inset-top) 8px env(safe-area-inset-bottom)}
+header,.bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}header{padding:8px 0}h1{font-size:24px;margin:0 auto 0 0}
+button,select,.file{font:inherit;min-height:44px;padding:8px 12px;border:2px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer;touch-action:manipulation}
+button.on{background:var(--gold)}main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:10px}
+canvas{width:100%;aspect-ratio:8/6;border:2px solid var(--ink);border-radius:14px;display:block}
+aside{background:var(--card);border-radius:14px;padding:10px;height:calc(100dvh - 90px);overflow:auto}
+textarea{width:100%;font:16px inherit;padding:8px}article{border-bottom:1px solid var(--bg);padding:8px 0}article b{display:block}small{color:var(--plum)}
+#stats{padding:6px 0;font-weight:700}#status{min-height:22px}
+@media(max-width:800px){main{grid-template-columns:1fr}aside{height:auto;max-height:65dvh}}
+</style></head><body>
+<header><h1>Rulehollow</h1><span id="clock"></span><span class="bar" id="speeds"></span><button id="auth">Sign in with Pollinations</button></header>
+<main><section><canvas id="map" width="800" height="600" aria-label="Town map. Tap a resident for details."></canvas>
+<div id="stats"></div><div id="status" role="status"></div>
+<div class="bar"><select id="model" aria-label="AI model"></select><select id="pace" aria-label="AI turn frequency"><option value="360">AI turn every 6 town hours</option><option value="720">Every 12 town hours</option><option value="180">Every 3 town hours</option></select>
+<button id="think">Run AI turn now</button><button id="save">Save</button><button id="load">Load</button><button id="export">Export</button><label class="file">Import<input id="import" type="file" accept=".json" hidden></label><button id="new">New town</button></div></section>
+<aside><nav class="bar" id="tabs"></nav><div id="panel"></div></aside></main>
+<script src="config.js"></script><script src="game.js"></script></body></html>
